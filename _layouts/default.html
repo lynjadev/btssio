@@ -4,214 +4,133 @@
     <meta charset="UTF-8">
     {% seo %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#0B1120">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        if (localStorage.getItem('cyberops-theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
 
-    {%- assign home_page = site.pages | where: "path", "index.md" | first -%}
-    {%- assign student_name = home_page.title | default: site.title | default: "Portfolio BTS SIO" -%}
-    {%- assign avatar_src = page.avatar | default: home_page.avatar | default: "/assets/img/logo_btssio.webp" -%}
-    {%- assign avatar_alt = page.avatar_alt | default: home_page.avatar_alt | default: student_name -%}
-    {%- assign raw_cv_url = page.cv_url | default: home_page.cv_url | default: "https://votre-lien-cv.fr" -%}
-    {%- if raw_cv_url contains '://' -%}
-      {%- assign cv_href = raw_cv_url -%}
-    {%- else -%}
-      {%- assign cv_href = raw_cv_url | relative_url -%}
-    {%- endif -%}
-    {%- assign student_email = page.email | default: home_page.email -%}
-    {%- assign student_linkedin = page.linkedin | default: home_page.linkedin -%}
-    {%- assign student_github = page.github | default: home_page.github -%}
-    {%- assign student_ville = page.ville | default: home_page.ville -%}
-
-    <!-- Barre compacte sur mobile -->
-    <header class="mobile-topbar" role="banner">
-      <div class="mobile-topbar-inner">
-        <a href="{{ '/' | relative_url }}" class="mobile-brand">
-          <span class="mobile-monogram">
-            <img src="{{ avatar_src | relative_url }}" alt="{{ avatar_alt }}">
+    <header class="site-header" role="banner">
+      <div class="container-page header-inner">
+        <a href="{{ '/' | relative_url }}" class="brand-link">
+          <span class="brand-badge" aria-hidden="true">&gt;_</span>
+          <span class="brand-meta">
+            <span class="brand-title">{{ site.title | default: "Portfolio BTS SIO" }}</span>
+            <span class="brand-sub"><span class="status-dot" aria-hidden="true"></span>SISR · CyberOps</span>
           </span>
-          <span>{{ student_name }}</span>
         </a>
 
-        <details class="mobile-menu">
-          <summary aria-label="Ouvrir le menu">Menu</summary>
-          <nav class="mobile-drawer" aria-label="Navigation mobile">
-            <ul>
-              <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>À propos</a></li>
-              <li><a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>Feuille de route</a></li>
-              <li><a href="{{ '/realisations/' | relative_url }}" {% if page.url contains '/realisations/' %}aria-current="page"{% endif %}>Réalisations</a></li>
-              <li><a href="{{ '/competences_acquises.html' | relative_url }}" {% if page.url contains 'competences_acquises' %}aria-current="page"{% endif %}>Compétences</a></li>
-              <li><a href="{{ '/veille.html' | relative_url }}" {% if page.url contains 'veille' %}aria-current="page"{% endif %}>Veille technologique</a></li>
-              <li><a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer">Mon CV en ligne</a></li>
-            </ul>
-          </nav>
-        </details>
-      </div>
-    </header>
-
-    <!-- Mise en page 2 colonnes (esprit CV exécutif monochrome) -->
-    <div class="cv-shell">
-      <aside class="cv-sidebar" aria-label="Navigation et repères du portfolio">
-        <div class="cv-avatar-wrap">
-          <a href="{{ '/' | relative_url }}" class="cv-avatar" title="{{ student_name }}">
-            <img src="{{ avatar_src | relative_url }}" alt="{{ avatar_alt }}">
-          </a>
-        </div>
-
-        <nav class="sidebar-block" aria-label="Navigation principale">
-          <h2 class="sidebar-heading">Navigation</h2>
-          <ul class="sidebar-nav">
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
             <li>
-              <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-                <span>
-                  <span class="sidebar-nav-label">À propos</span>
-                  <span class="sidebar-nav-desc">Profil, parcours et projet</span>
-                </span>
-              </a>
+              <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>À propos</a>
             </li>
             <li>
-              <a href="{{ '/realisations/' | relative_url }}" {% if page.url contains '/realisations/' %}aria-current="page"{% endif %}>
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="7" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                <span>
-                  <span class="sidebar-nav-label">Réalisations</span>
-                  <span class="sidebar-nav-desc">Situations, ateliers et stages</span>
-                </span>
-              </a>
+              <a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>Feuille de route</a>
             </li>
             <li>
-              <a href="{{ '/competences_acquises.html' | relative_url }}" {% if page.url contains 'competences_acquises' %}aria-current="page"{% endif %}>
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                <span>
-                  <span class="sidebar-nav-label">Compétences</span>
-                  <span class="sidebar-nav-desc">Suivi du Bloc 1 (S1–S18)</span>
-                </span>
-              </a>
+              <a href="{{ '/realisations/' | relative_url }}" {% if page.url contains '/realisations/' %}aria-current="page"{% endif %}>Réalisations</a>
             </li>
             <li>
-              <a href="{{ '/veille.html' | relative_url }}" {% if page.url contains 'veille' %}aria-current="page"{% endif %}>
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                <span>
-                  <span class="sidebar-nav-label">Veille</span>
-                  <span class="sidebar-nav-desc">Sources et synthèses (S18)</span>
-                </span>
-              </a>
+              <a href="{{ '/competences_acquises.html' | relative_url }}" {% if page.url contains 'competences_acquises' %}aria-current="page"{% endif %}>Compétences</a>
             </li>
             <li>
-              <a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>
-                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
-                <span>
-                  <span class="sidebar-nav-label">Feuille de route</span>
-                  <span class="sidebar-nav-desc">Paliers et jalons E5</span>
-                </span>
-              </a>
+              <a href="{{ '/veille.html' | relative_url }}" {% if page.url contains 'veille' %}aria-current="page"{% endif %}>Veille</a>
             </li>
           </ul>
         </nav>
 
-        <section class="sidebar-block" aria-label="Accès rapides">
-          <h2 class="sidebar-heading">Documents</h2>
-          <ul class="sidebar-pills">
-            <li><a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer">Curriculum Vitae (en ligne)</a></li>
-            <li><a href="{{ '/realisations/' | relative_url }}">Dossier de réalisations E5</a></li>
-            <li><a href="{{ '/competences_acquises.html' | relative_url }}">Suivi des savoirs S1–S18</a></li>
-          </ul>
-        </section>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Basculer le thème sombre ou clair" title="Changer de thème">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
 
-        <section class="sidebar-block" aria-label="Formation">
-          <h2 class="sidebar-heading">Diplôme</h2>
-          <div class="sidebar-meter">
-            <div class="sidebar-meter-row">
-              <strong>BTS SIO</strong>
-              <span>RNCP Niv. 5</span>
-            </div>
-            <div class="sidebar-meter-bar" aria-hidden="true">
-              <div class="sidebar-meter-fill" style="width: 100%;"></div>
-            </div>
-          </div>
-          <div class="sidebar-meter">
-            <div class="sidebar-meter-row">
-              <strong>Épreuve E5</strong>
-              <span>Bloc 1 · Coeff. 4</span>
-            </div>
-            <div class="sidebar-meter-bar" aria-hidden="true">
-              <div class="sidebar-meter-fill" style="width: 75%;"></div>
-            </div>
-          </div>
-        </section>
-      </aside>
+          <a href="https://votre-lien-cv.fr" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-cv-desktop">
+            Mon CV
+          </a>
 
-      <main id="content" class="cv-main" role="main">
-        <header class="cv-header">
-          <h1 class="cv-title">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-          <p class="cv-subtitle">{{ page.bloc | default: page.description | default: site.description | default: site.github.project_tagline }}</p>
+          <details class="mobile-menu">
+            <summary class="icon-btn" aria-label="Ouvrir le menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
+              </svg>
+            </summary>
+            <nav class="mobile-drawer" aria-label="Navigation mobile">
+              <ul>
+                <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>À propos</a></li>
+                <li><a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>Feuille de route</a></li>
+                <li><a href="{{ '/realisations/' | relative_url }}" {% if page.url contains '/realisations/' %}aria-current="page"{% endif %}>Réalisations</a></li>
+                <li><a href="{{ '/competences_acquises.html' | relative_url }}" {% if page.url contains 'competences_acquises' %}aria-current="page"{% endif %}>Compétences</a></li>
+                <li><a href="{{ '/veille.html' | relative_url }}" {% if page.url contains 'veille' %}aria-current="page"{% endif %}>Veille</a></li>
+                <li><a href="https://votre-lien-cv.fr" target="_blank" rel="noopener noreferrer">Mon CV en ligne</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
 
-          <div class="cv-meta-row">
-            {%- if page.cadre -%}
-              <span class="cv-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-                {{ page.cadre }}
-              </span>
-            {%- elsif page.url == '/' or page.url == '/index.html' -%}
-              {%- if student_email -%}
-                <span class="cv-meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  <a href="mailto:{{ student_email }}">{{ student_email }}</a>
-                </span>
-              {%- endif -%}
-              {%- if student_linkedin -%}
-                <span class="cv-meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                  <a href="{{ student_linkedin }}" target="_blank" rel="noopener noreferrer">{{ student_linkedin | remove: 'https://www.linkedin.com/in/' | remove: 'https://linkedin.com/in/' | remove: 'https://' | remove: '/' }}</a>
-                </span>
-              {%- endif -%}
-              {%- if student_github -%}
-                <span class="cv-meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                  <a href="{{ student_github }}" target="_blank" rel="noopener noreferrer">{{ student_github | remove: 'https://github.com/' | remove: 'https://' | remove: '/' }}</a>
-                </span>
-              {%- endif -%}
-              {%- if student_ville -%}
-                <span class="cv-meta-item">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  {{ student_ville }}
-                </span>
-              {%- endif -%}
-            {%- else -%}
-              <span class="cv-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-                {{ student_name }}
-              </span>
-              <span class="cv-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer">Mon CV en ligne</a>
-              </span>
-            {%- endif -%}
-          </div>
+    {%- assign eyebrow = "Portfolio BTS SIO" -%}
+    {%- if page.url contains '/realisations/' -%}
+      {%- assign eyebrow = "Réalisations · Bloc 1" -%}
+    {%- elsif page.url contains 'competences_acquises' -%}
+      {%- assign eyebrow = "Référentiel · S1–S18" -%}
+    {%- elsif page.url contains 'veille' -%}
+      {%- assign eyebrow = "Veille Cyber · S18" -%}
+    {%- elsif page.url contains 'TODO' -%}
+      {%- assign eyebrow = "Feuille de route · E5" -%}
+    {%- endif -%}
 
-          {%- if page.technologies -%}
-            {%- assign tech_list = page.technologies | split: ',' -%}
-            <div class="cv-skills-row" aria-label="Technologies mobilisées">
-              {%- for tech in tech_list -%}
-                <span class="cv-skill">{{ tech | strip }}</span>
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-        </header>
+    <section class="page-hero">
+      <div class="container-page">
+        <div class="hero-top">
+          <p class="eyebrow">{{ page.bloc | default: eyebrow }}</p>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>E5 · Opérationnel</span>
+        </div>
+        <h1 class="hero-title">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+        <p class="hero-lead">{{ page.cadre | default: page.description | default: site.description | default: site.github.project_tagline }}</p>
+      </div>
+    </section>
 
-        <article class="prose-cv">
+    <main id="content" class="site-main" role="main">
+      <div class="container-page">
+        <article class="prose-cyber">
           {{ content }}
         </article>
-      </main>
-    </div>
+      </div>
+    </main>
 
     <footer class="site-footer" role="contentinfo">
-      {{ student_name }} — Portfolio BTS SIO · Généré avec Jekyll &amp; <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+      <div class="container-page footer-inner">
+        <span class="footer-mono">{{ site.title | default: "Portfolio BTS SIO" }} // CyberOps &amp; SOC</span>
+        <span>Généré avec Jekyll &amp; <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
+      </div>
     </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isLight = document.documentElement.classList.toggle('light');
+          localStorage.setItem('cyberops-theme', isLight ? 'light' : 'dark');
+        });
+      })();
+    </script>
   </body>
 </html>
