@@ -20,12 +20,33 @@
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
 
+    {%- assign is_home = false -%}
+    {%- if page.url == '/' or page.url == '/index.html' -%}
+      {%- assign is_home = true -%}
+    {%- endif -%}
+
+    {%- assign home_page = site.pages | where: "path", "index.md" | first -%}
+    {%- assign student_name = home_page.title | default: site.title | default: "Portfolio BTS SIO" -%}
+    {%- assign student_role = home_page.description | default: site.description | default: "BTS SIO — Option SISR / SLAM" -%}
+    {%- assign avatar_src = page.avatar | default: home_page.avatar | default: "/assets/img/logo_btssio.webp" -%}
+    {%- assign avatar_alt = page.avatar_alt | default: home_page.avatar_alt | default: student_name -%}
+    {%- assign raw_cv_url = page.cv_url | default: home_page.cv_url | default: "https://votre-lien-cv.fr" -%}
+    {%- if raw_cv_url contains '://' -%}
+      {%- assign cv_href = raw_cv_url -%}
+    {%- else -%}
+      {%- assign cv_href = raw_cv_url | relative_url -%}
+    {%- endif -%}
+    {%- assign student_email = page.email | default: home_page.email -%}
+    {%- assign student_linkedin = page.linkedin | default: home_page.linkedin -%}
+    {%- assign student_github = page.github | default: home_page.github -%}
+    {%- assign student_ville = page.ville | default: home_page.ville -%}
+
     <header class="site-header" role="banner">
       <div class="container-page header-inner">
         <a href="{{ '/' | relative_url }}" class="brand-link">
           <span class="brand-badge" aria-hidden="true">&gt;_</span>
           <span class="brand-meta">
-            <span class="brand-title">{{ site.title | default: "Portfolio BTS SIO" }}</span>
+            <span class="brand-title">{{ student_name }}</span>
             <span class="brand-sub"><span class="status-dot" aria-hidden="true"></span>SISR · CyberOps</span>
           </span>
         </a>
@@ -33,7 +54,7 @@
         <nav class="main-nav" aria-label="Navigation principale">
           <ul>
             <li>
-              <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>À propos</a>
+              <a href="{{ '/' | relative_url }}" {% if is_home %}aria-current="page"{% endif %}>À propos</a>
             </li>
             <li>
               <a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>Feuille de route</a>
@@ -60,7 +81,7 @@
             </svg>
           </button>
 
-          <a href="https://votre-lien-cv.fr" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-cv-desktop">
+          <a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-cv-desktop">
             Mon CV
           </a>
 
@@ -72,12 +93,12 @@
             </summary>
             <nav class="mobile-drawer" aria-label="Navigation mobile">
               <ul>
-                <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}aria-current="page"{% endif %}>À propos</a></li>
+                <li><a href="{{ '/' | relative_url }}" {% if is_home %}aria-current="page"{% endif %}>À propos</a></li>
                 <li><a href="{{ '/TODO.html' | relative_url }}" {% if page.url contains 'TODO' %}aria-current="page"{% endif %}>Feuille de route</a></li>
                 <li><a href="{{ '/realisations/' | relative_url }}" {% if page.url contains '/realisations/' %}aria-current="page"{% endif %}>Réalisations</a></li>
                 <li><a href="{{ '/competences_acquises.html' | relative_url }}" {% if page.url contains 'competences_acquises' %}aria-current="page"{% endif %}>Compétences</a></li>
                 <li><a href="{{ '/veille.html' | relative_url }}" {% if page.url contains 'veille' %}aria-current="page"{% endif %}>Veille</a></li>
-                <li><a href="https://votre-lien-cv.fr" target="_blank" rel="noopener noreferrer">Mon CV en ligne</a></li>
+                <li><a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer">Mon CV en ligne</a></li>
               </ul>
             </nav>
           </details>
@@ -85,39 +106,279 @@
       </div>
     </header>
 
-    {%- assign eyebrow = "Portfolio BTS SIO" -%}
-    {%- if page.url contains '/realisations/' -%}
-      {%- assign eyebrow = "Réalisations · Bloc 1" -%}
-    {%- elsif page.url contains 'competences_acquises' -%}
-      {%- assign eyebrow = "Référentiel · S1–S18" -%}
-    {%- elsif page.url contains 'veille' -%}
-      {%- assign eyebrow = "Veille Cyber · S18" -%}
-    {%- elsif page.url contains 'TODO' -%}
-      {%- assign eyebrow = "Feuille de route · E5" -%}
-    {%- endif -%}
+    {% if is_home %}
+      {%- comment -%}
+        Page d'accueil structurée (esprit timothy-valentin.github.io)
+        Alimentée 100 % dynamiquement par les métadonnées d'index.md et site.pages
+      {%- endcomment -%}
 
-    <section class="page-hero">
-      <div class="container-page">
-        <div class="hero-top">
-          <p class="eyebrow">{{ page.bloc | default: eyebrow }}</p>
-          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>E5 · Opérationnel</span>
+      {%- assign candidates = site.pages | where_exp: "p", "p.path contains 'realisations/'" | sort: "path" -%}
+      {%- assign fiches = "" | split: "" -%}
+      {%- for p in candidates -%}
+        {%- assign dir_prefix = p.path | slice: 0, 13 -%}
+        {%- assign name_prefix = p.name | slice: 0, 6 -%}
+        {%- assign ext = p.name | slice: -3, 3 -%}
+        {%- if dir_prefix == "realisations/" and name_prefix == "fiche_" and ext == ".md" -%}
+          {%- assign fiches = fiches | push: p -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign comp_page = site.pages | where: "path", "competences_acquises.md" | first -%}
+      {%- assign checked_md = comp_page.content | split: '- [x]' | size | minus: 1 -%}
+      {%- assign checked_html = comp_page.content | split: 'checked="checked"' | size | minus: 1 -%}
+      {%- assign nb_savoirs = checked_md | plus: checked_html -%}
+      {%- assign groupes_blocs = fiches | group_by: "bloc" -%}
+
+      <!-- Hero 2 colonnes -->
+      <section class="page-hero home-hero">
+        <div class="container-page home-hero-grid">
+          <div>
+            <div class="hero-top">
+              <p class="eyebrow">{{ student_role }}</p>
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>E5 · Opérationnel</span>
+            </div>
+            <h1 class="hero-title home-hero-title">{{ student_name }}</h1>
+            <p class="hero-lead">
+              Portfolio de professionnalisation BTS SIO — réalisations techniques, suivi du référentiel et veille cybersécurité.
+            </p>
+            <div class="hero-cta-row">
+              <a href="{{ '/realisations/' | relative_url }}" class="btn btn-primary">
+                Voir mes réalisations
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="{{ '/competences_acquises.html' | relative_url }}" class="btn btn-ghost">Suivi des compétences</a>
+              <a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Mon CV</a>
+            </div>
+          </div>
+
+          <aside class="card home-aside" aria-label="En bref">
+            <div class="home-aside-head">
+              <span class="home-avatar">
+                <img src="{{ avatar_src | relative_url }}" alt="{{ avatar_alt }}">
+              </span>
+              <div>
+                <p class="home-aside-name">{{ student_name }}</p>
+                <p class="home-aside-role">{{ student_role }}</p>
+              </div>
+            </div>
+
+            <ul class="home-aside-list">
+              {% if student_ville %}
+              <li>
+                <span class="tile-sm" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>
+                  <strong>{{ student_ville }}</strong>
+                  <span class="aside-muted">Lycée Henri Matisse</span>
+                </span>
+              </li>
+              {% endif %}
+              {% if student_email %}
+              <li>
+                <span class="tile-sm" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span>
+                  <strong>Contact direct</strong>
+                  <a class="aside-link" href="mailto:{{ student_email }}">{{ student_email }}</a>
+                </span>
+              </li>
+              {% endif %}
+              {% if student_github or student_linkedin %}
+              <li>
+                <span class="tile-sm" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <span>
+                  <strong>Profils techniques</strong>
+                  <span class="aside-links-inline">
+                    {% if student_github %}<a class="aside-link" href="{{ student_github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+                    {% if student_github and student_linkedin %} · {% endif %}
+                    {% if student_linkedin %}<a class="aside-link" href="{{ student_linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+                  </span>
+                </span>
+              </li>
+              {% endif %}
+            </ul>
+
+            <a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">
+              Consulter le Curriculum Vitae
+            </a>
+          </aside>
         </div>
-        <h1 class="hero-title">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-        <p class="hero-lead">{{ page.cadre | default: page.description | default: site.description | default: site.github.project_tagline }}</p>
-      </div>
-    </section>
+      </section>
 
-    <main id="content" class="site-main" role="main">
+      <!-- Chiffres clés chevauchant le hero -->
       <div class="container-page">
-        <article class="prose-cyber">
-          {{ content }}
-        </article>
+        <ul class="stats-grid" aria-label="Indicateurs du portfolio">
+          <li class="stat">
+            <b>{{ fiches.size }}</b>
+            <span>réalisation{% if fiches.size > 1 %}s{% endif %} documentée{% if fiches.size > 1 %}s{% endif %}</span>
+          </li>
+          <li class="stat">
+            <b>{{ nb_savoirs }} / 18</b>
+            <span>savoirs du bloc 1 validés</span>
+          </li>
+          <li class="stat">
+            <b>{{ groupes_blocs.size }}</b>
+            <span>domaine{% if groupes_blocs.size > 1 %}s{% endif %} d'activité couvert{% if groupes_blocs.size > 1 %}s{% endif %}</span>
+          </li>
+          <li class="stat">
+            <b>E5 · U5</b>
+            <span>coeff. 4 · support &amp; services</span>
+          </li>
+        </ul>
       </div>
-    </main>
+
+      <main id="content" class="site-main home-main" role="main">
+        <!-- Section Réalisations dynamiques en cartes -->
+        <section class="home-section container-page" aria-labelledby="t-realisations">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Réalisations</p>
+              <h2 id="t-realisations" class="section-title">Ce que j'ai réalisé</h2>
+              <p class="section-lead">Fiches de situations professionnelles extraites automatiquement du dossier <code>realisations/</code>.</p>
+            </div>
+            <a href="{{ '/realisations/' | relative_url }}" class="btn btn-ghost">
+              Toutes les réalisations ({{ fiches.size }}) →
+            </a>
+          </div>
+
+          {% if fiches.size > 0 %}
+          <div class="cards-grid">
+            {% for fiche in fiches limit: 6 %}
+            <a href="{{ fiche.url | relative_url }}" class="card card-link realisation-card">
+              <div class="realisation-card-top">
+                <span class="tag">{{ fiche.bloc | default: "Réalisation" }}</span>
+              </div>
+              <h3 class="realisation-card-title">{{ fiche.title | default: fiche.name }}</h3>
+              {% if fiche.cadre %}
+              <p class="realisation-card-meta">{{ fiche.cadre }}</p>
+              {% endif %}
+              {% if fiche.technologies %}
+                {% assign techs = fiche.technologies | split: ',' %}
+                <div class="realisation-chips">
+                  {% for tech in techs limit: 4 %}
+                    <span class="chip-tool">{{ tech | strip }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <span class="realisation-card-cta">Consulter la fiche →</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="card">
+            <p class="section-lead">Aucune fiche <code>fiche_*.md</code> n'a encore été ajoutée dans <code>realisations/</code>.</p>
+          </div>
+          {% endif %}
+        </section>
+
+        <!-- Section Parcours & Profil (contenu Markdown d'index.md agencé en grille Bento) -->
+        <section class="home-section container-page" aria-labelledby="t-profil">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Profil &amp; Parcours</p>
+              <h2 id="t-profil" class="section-title">Présentation et trajectoire</h2>
+              <p class="section-lead">Contenu issu directement de <code>index.md</code>, mis en page en cartes modulaires par le layout.</p>
+            </div>
+            <a href="{{ '/TODO.html' | relative_url }}" class="btn btn-ghost">Feuille de route →</a>
+          </div>
+
+          {%- assign home_blocks = content | split: '<hr />' -%}
+          <div class="home-bento-grid">
+            {%- for block in home_blocks -%}
+              {%- assign trimmed = block | strip -%}
+              {%- if trimmed != "" -%}
+              <article class="card bento-card prose-cyber">
+                {{ trimmed }}
+              </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </section>
+
+        <!-- Section Compétences & Veille (double panneau façon timothy-valentin.github.io) -->
+        <section class="home-section container-page" aria-labelledby="t-suivi">
+          <p class="eyebrow">Suivi &amp; Veille</p>
+          <h2 id="t-suivi" class="section-title">Référentiel E5 et veille cybersécurité</h2>
+
+          <div class="dual-grid">
+            <div class="card panel-cyber">
+              <span class="tag tag-indigo">Bloc 1 · S1–S18</span>
+              <h3 class="dual-card-title">Tableau d'acquisition des savoirs</h3>
+              <p class="dual-card-text">Suivi continu des 18 savoirs technologiques et juridiques du tronc commun, reliés aux preuves et réalisations.</p>
+              <a href="{{ '/competences_acquises.html' | relative_url }}" class="btn btn-primary">Ouvrir le suivi →</a>
+            </div>
+
+            <div class="card dual-card">
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Veille active · S18</span>
+              <h3 class="dual-card-title">Veille technologique</h3>
+              <p class="dual-card-text">Méthodologie Push / Pull, sources CERT-FR / ANSSI et synthèses d'articles analysés au fil de la formation.</p>
+              <a href="{{ '/veille.html' | relative_url }}" class="btn btn-ghost">Consulter la veille →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bandeau final Contact -->
+        <section class="home-section container-page" aria-labelledby="t-contact">
+          <div class="card panel-cyber contact-banner">
+            <div>
+              <p class="eyebrow">Contact</p>
+              <h2 id="t-contact" class="section-title">Échanger autour d'un stage ou d'un projet ?</h2>
+              <p class="dual-card-text">Retrouvez mes coordonnées directes et mes profils techniques.</p>
+            </div>
+            <div class="contact-actions">
+              {% if student_email %}
+              <a href="mailto:{{ student_email }}" class="btn btn-primary">M'écrire</a>
+              {% endif %}
+              {% if student_linkedin %}
+              <a href="{{ student_linkedin }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+              {% endif %}
+              {% if student_github %}
+              <a href="{{ student_github }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+              {% endif %}
+            </div>
+          </div>
+        </section>
+      </main>
+    {% else %}
+      <!-- Pages intérieures -->
+      {%- assign eyebrow = "Portfolio BTS SIO" -%}
+      {%- if page.url contains '/realisations/' -%}
+        {%- assign eyebrow = "Réalisations · Bloc 1" -%}
+      {%- elsif page.url contains 'competences_acquises' -%}
+        {%- assign eyebrow = "Référentiel · S1–S18" -%}
+      {%- elsif page.url contains 'veille' -%}
+        {%- assign eyebrow = "Veille Cyber · S18" -%}
+      {%- elsif page.url contains 'TODO' -%}
+        {%- assign eyebrow = "Feuille de route · E5" -%}
+      {%- endif -%}
+
+      <section class="page-hero">
+        <div class="container-page">
+          <div class="hero-top">
+            <p class="eyebrow">{{ page.bloc | default: eyebrow }}</p>
+            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>E5 · Opérationnel</span>
+          </div>
+          <h1 class="hero-title">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+          <p class="hero-lead">{{ page.cadre | default: page.description | default: site.description | default: site.github.project_tagline }}</p>
+        </div>
+      </section>
+
+      <main id="content" class="site-main" role="main">
+        <div class="container-page">
+          <article class="prose-cyber">
+            {{ content }}
+          </article>
+        </div>
+      </main>
+    {% endif %}
 
     <footer class="site-footer" role="contentinfo">
       <div class="container-page footer-inner">
-        <span class="footer-mono">{{ site.title | default: "Portfolio BTS SIO" }} // CyberOps &amp; SOC</span>
+        <span class="footer-mono">{{ student_name }} // CyberOps &amp; SOC</span>
         <span>Généré avec Jekyll &amp; <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
       </div>
     </footer>

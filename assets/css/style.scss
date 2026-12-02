@@ -793,6 +793,413 @@ html.light .prose-cyber tbody tr:nth-child(even) {
   color: var(--muted);
 }
 
+/* ---------- Agencement Page d'accueil (esprit timothy-valentin.github.io) ---------- */
+.home-hero {
+  padding-block: 3.25rem 4.75rem;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .home-hero-grid {
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 3rem;
+  }
+}
+
+.home-hero-title {
+  font-size: clamp(2.15rem, 5vw, 3.25rem);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+/* Carte "En bref" à droite du hero */
+.home-aside {
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.home-aside-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-avatar {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.home-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-aside-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.home-aside-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.home-aside-list {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.home-aside-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.home-aside-list strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.aside-muted {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.aside-links-inline {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.aside-link {
+  color: var(--accent-light);
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.aside-link:hover {
+  text-decoration: underline;
+}
+
+.tile-sm {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.55rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-light);
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+/* Bandeau 4 chiffres clés chevauchant le hero */
+.stats-grid {
+  position: relative;
+  z-index: 5;
+  list-style: none;
+  margin: -2.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 760px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1.05rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent-light);
+}
+
+.stat span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Sections de la page d'accueil */
+.home-main {
+  padding-top: 0.5rem;
+}
+
+.home-section {
+  padding-top: 3.5rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.section-lead {
+  margin: 0.45rem 0 0;
+  font-size: 0.96rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.section-lead code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent-light);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.08rem 0.35rem;
+  border-radius: 0.35rem;
+}
+
+/* Grille de cartes Réalisations */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.realisation-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+  height: 100%;
+}
+
+.realisation-card-top {
+  margin-bottom: 0.85rem;
+}
+
+.realisation-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.realisation-card-meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.realisation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+
+.realisation-card-cta {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+
+/* Grille Bento pour le contenu Markdown de index.md */
+.home-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 820px) {
+  .home-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-bento-grid .bento-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.bento-card {
+  max-width: none;
+}
+
+.bento-card h2 {
+  margin-top: 0;
+  font-size: 1.18rem;
+}
+
+.bento-card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Double panneau Compétences & Veille + Bandeau Contact */
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: 1.4rem;
+}
+
+@media (min-width: 780px) {
+  .dual-grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.panel-cyber {
+  background: linear-gradient(135deg, #0E2942 0%, #1B2358 100%);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+html.light .panel-cyber {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #F1F5F9;
+}
+
+html.light .panel-cyber .section-title,
+html.light .panel-cyber .dual-card-title {
+  color: #F1F5F9;
+}
+
+html.light .panel-cyber .dual-card-text {
+  color: #CBD5E1;
+}
+
+html.light .panel-cyber .btn-ghost {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.25);
+  color: #F1F5F9;
+}
+
+.dual-card,
+.panel-cyber {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.6rem;
+}
+
+.dual-card-title {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dual-card-text {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.contact-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+@media (min-width: 780px) {
+  .contact-banner {
+    grid-template-columns: 1fr auto;
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.contact-banner .dual-card-text {
+  margin-bottom: 0;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* ---------- Pied de page ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
